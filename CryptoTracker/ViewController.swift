@@ -12,8 +12,8 @@ class ViewController: UIViewController {
     
     @IBOutlet weak var etherValueLabel: UILabel!
 
-    /// The CryptoCompare API URL here returns the value of 1 ETH in USD
-    let apiURL = URL(string: "https://min-api.cryptocompare.com/data/price?fsym=ETH&tsyms=USD")
+    /// The CoinPaprika API URL here returns the value of 1 ETH in USD
+    let apiURL = URL(string: "https://api.coinpaprika.com/v1/tickers/eth-ethereum")
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -50,9 +50,11 @@ class ViewController: UIViewController {
             }
             
             do {
-                // Unwrap the JSON dictionary and read the USD key which has the value of Ethereum
+                // Unwrap the JSON dictionary and read the price in USD, which is inside "quotes" and then "USD"
                 guard let json = try JSONSerialization.jsonObject(with: data, options: .allowFragments) as? [String: Any],
-                    let value = json["USD"] as? NSNumber else {
+                    let quotes = json["quotes"] as? [String: Any],
+                    let usd = quotes["USD"] as? [String: Any],
+                    let value = usd["price"] as? NSNumber else {
                         completion(nil)
                         return
                 }
