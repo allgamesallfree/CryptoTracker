@@ -6,7 +6,7 @@ Tutorial to build this app (part 1): https://blog.maxste.in/p/build-an-ethereumb
 
 ## Author
 
-Max Stein | [maxste.in](http://maxste.in) | [Twitter](https://twitter.com/maxsteinapps)
+Max Stein | [maxste.in](https://maxste.in) | [X](https://x.com/maxsteinapps)
 
 ## License
 
