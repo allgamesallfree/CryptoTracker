@@ -9,15 +9,15 @@
 import UIKit
 
 enum CurrencyType: String {
-    case btc = "BTC",
-    eth = "ETH",
-    ltc = "LTC",
-    xrp = "XRP",
-    xmr = "XMR",
-    neo = "NEO"
+    case btc = "btc-bitcoin",
+    eth = "eth-ethereum",
+    ltc = "ltc-litecoin",
+    xrp = "xrp-xrp",
+    xmr = "xmr-monero",
+    neo = "neo-neo"
     
     var apiURL: URL? {
-        let apiString = "https://min-api.cryptocompare.com/data/price?fsym=" + rawValue + "&tsyms=USD"
+        let apiString = "https://api.coinpaprika.com/v1/tickers/" + rawValue
         return URL(string: apiString)
     }
     
@@ -76,9 +76,11 @@ enum CurrencyType: String {
             }
             
             do {
-                // Unwrap the JSON dictionary and read the USD key which has the value of Ethereum
+                // Unwrap the JSON dictionary and read the price in USD, which is inside "quotes" and then "USD"
                 guard let json = try JSONSerialization.jsonObject(with: data, options: .allowFragments) as? [String: Any],
-                    let value = json["USD"] as? NSNumber else {
+                    let quotes = json["quotes"] as? [String: Any],
+                    let usd = quotes["USD"] as? [String: Any],
+                    let value = usd["price"] as? NSNumber else {
                         completion(nil)
                         return
                 }
