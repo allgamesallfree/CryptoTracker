@@ -9,7 +9,7 @@ Prices come from [CoinPaprika](https://coinpaprika.com/api/). Its free plan need
 
 ## Author
 
-Max Stein | [maxste.in](https://maxste.in) | [Twitter](https://twitter.com/maxsteinapps)
+Max Stein | [maxste.in](https://maxste.in) | [X](https://x.com/maxsteinapps)
 
 ## License
 
