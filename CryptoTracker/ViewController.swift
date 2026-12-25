@@ -7,6 +7,10 @@
 //
 
 import UIKit
+import os
+
+/// Logs errors, which you can read in Xcode or the Console app
+private let logger = Logger(subsystem: "com.maxstein.CryptoTracker", category: "Prices")
 
 class ViewController: UIViewController {
     
@@ -43,9 +47,9 @@ class ViewController: UIViewController {
         let request = URLSession.shared.dataTask(with: url) { (data, response, error) in
             // Unwrap the data and make sure that an error wasn't returned
             guard let data = data, error == nil else {
-                // If an error was returned set the value in the completion as nil and print the error
+                // If an error was returned set the value in the completion as nil and log the error
                 completion(nil)
-                print(error?.localizedDescription ?? "")
+                logger.error("\(error?.localizedDescription ?? "Unknown error", privacy: .public)")
                 return
             }
             
@@ -60,9 +64,9 @@ class ViewController: UIViewController {
                 }
                 completion(value)
             } catch  {
-                // If we couldn't serialize the JSON set the value in the completion as nil and print the error
+                // If we couldn't serialize the JSON set the value in the completion as nil and log the error
                 completion(nil)
-                print(error.localizedDescription)
+                logger.error("\(error.localizedDescription, privacy: .public)")
             }
         }
         
