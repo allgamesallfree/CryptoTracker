@@ -7,7 +7,7 @@ A CryptoCurrency tracking application that returns the current value of Ethereum
 
 ## Author
 
-Max Stein | [maxste.in](https://maxste.in) | [Twitter](https://twitter.com/maxsteinapps)
+Max Stein | [maxste.in](https://maxste.in) | [X](https://x.com/maxsteinapps)
 
 ## License
 

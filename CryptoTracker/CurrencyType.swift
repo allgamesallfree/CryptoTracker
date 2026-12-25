@@ -7,6 +7,10 @@
 //
 
 import UIKit
+import os
+
+/// Logs errors, which you can read in Xcode or the Console app
+private let logger = Logger(subsystem: "com.maxstein.CryptoTracker", category: "Prices")
 
 enum CurrencyType: String {
     case btc = "btc-bitcoin",
@@ -61,17 +65,17 @@ enum CurrencyType: String {
     ///   - completion: Returns the value as an NSNumber, or nil in the case of failure
     func requestValue(completion: @escaping (_ value: NSNumber?) -> Void) {
         guard let apiURL = apiURL else {
-            // If we couldn't serialize the JSON set the value in the completion as nil and print the error
+            // If we couldn't serialize the JSON set the value in the completion as nil and log the error
             completion(nil)
-            print("URL Invalid")
+            logger.error("URL Invalid")
             return
         }
         let request = URLSession.shared.dataTask(with: apiURL) { (data, response, error) in
             // Unwrap the data and make sure that an error wasn't returned
             guard let data = data, error == nil else {
-                // If an error was returned set the value in the completion as nil and print the error
+                // If an error was returned set the value in the completion as nil and log the error
                 completion(nil)
-                print(error?.localizedDescription ?? "")
+                logger.error("\(error?.localizedDescription ?? "Unknown error", privacy: .public)")
                 return
             }
             
@@ -86,9 +90,9 @@ enum CurrencyType: String {
                 }
                 completion(value)
             } catch  {
-                // If we couldn't serialize the JSON set the value in the completion as nil and print the error
+                // If we couldn't serialize the JSON set the value in the completion as nil and log the error
                 completion(nil)
-                print(error.localizedDescription)
+                logger.error("\(error.localizedDescription, privacy: .public)")
             }
         }
         request.resume()
